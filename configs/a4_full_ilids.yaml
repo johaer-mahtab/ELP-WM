@@ -1,0 +1,79 @@
+name: a4_full_ilids
+seed: 42
+output_dir: outputs/a4_full_ilids
+model:
+  variant: A4_full
+  num_classes: 150
+  stride: 12
+  ckpt_path: src/backbone/jx_vit_base_p16_224-80ecf9dd.pth
+  anchor_layer: 8
+  g_min: 0.25
+  r_min: 0.05
+  drop_path_rate: 0.1
+  pool_mode: attn
+  salience_mode: per_slot_mlp
+  per_part_heads: true
+  local_branch: false
+  local_patch_shift: false
+  surprise_mode: cosine
+  use_visibility_head: true
+  temporal_refiner: true
+  temporal_dim: 256
+  temporal_heads: 4
+  use_xview_wm: true
+  embed_dim: 768
+  depth: 12
+  num_heads: 12
+  pred_dim: 384
+  pred_depth: 4
+  pred_heads: 6
+  part_dim: 256
+data:
+  dataset: ilids_vid
+  data_root: data/iLIDS-VID
+  p: 16
+  k: 2
+  t: 8
+  camera_balanced: true
+  repeats: 2
+  color_jitter_hue: 0.0
+  image_height: 256
+  image_width: 128
+  num_workers: 4
+  asymmetric_jitter: true
+  mask_probs: [0.4, 0.3, 0.3]
+  copypaste_prob: 0.5
+  copypaste_persistent_prob: 0.5
+loss:
+  lambda_wm_target: 0.25
+  wm_warmup_epochs: 5
+  voe_gamma_warmup_epochs: 5
+  lambda_anc: 0.1
+  label_smoothing: 0.1
+  triplet_margin: 0.3
+  soft_margin: false
+  part_loss_weight: 1.0
+  metric_loss: triplet
+  visibility_gated_part_loss: true
+  lambda_vis: 0.1
+  lambda_xview: 0.15
+optim:
+  epochs: 60
+  warmup_epochs: 5
+  backbone_lr: 0.00005
+  head_lr: 0.0002
+  weight_decay: 0.02
+  ema_decay: 0.99
+  layer_decay: 1.0
+  min_lr_ratio: 0.01
+  grad_clip: 1.0
+  amp: auto
+  checkpoint_interval: 10
+  eval_interval: 30
+eval:
+  benchmarks: [ilids_vid]
+  t_eval: 8
+  t_chunk: 8
+  eval_mode: tracklet_global
+  flip_tta: true
+  batch_size: 32

@@ -1,0 +1,22 @@
+# Python bytecode and pytest cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Datasets (MARS, iLIDS-VID, LS-VID, PRID-2011, CCVID, MEVID)
+# and the MARS source archives staged by datasets/mars.py
+data/
+*.zip
+
+# Run outputs: checkpoints, resolved configs, and JSONL metric logs
+outputs/
+*.jsonl
+
+# Checkpoints written by engine/repro.py and engine/trainer.py
+*.pt
+*.pth
+
+# Pretrained ViT-B/16 backbone (~346 MB), kept locally and never committed.
+# Download it separately and place it under src/backbone/.
+/src/backbone/
+/backbone/

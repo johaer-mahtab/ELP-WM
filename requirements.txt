@@ -1,0 +1,21 @@
+# ELP-WM runtime and evaluation dependencies.
+# Python 3.10+ (tested on 3.13; Python 3.13 requires a recent PyTorch wheel).
+#
+# For CUDA, install the matching PyTorch build first, e.g.:
+#   pip install torch --index-url https://download.pytorch.org/whl/cu124
+# then run: pip install -r requirements.txt
+
+# Model, training, evaluation, and retrieval code
+torch>=2.4
+numpy>=1.24
+
+# Dataset loading and image decoding (datasets/, train.py)
+Pillow>=9.1
+PyYAML>=6.0
+scipy>=1.10
+
+# PersistBench reliability AUC (engine/stress_tests.py)
+scikit-learn>=1.2
+
+# Test suite (tests/)
+pytest>=7.4

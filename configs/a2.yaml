@@ -1,0 +1,52 @@
+name: a2
+seed: 42
+output_dir: outputs/a2
+model:
+  variant: A2
+  num_classes: 625
+  stride: 12
+  ckpt_path: src/backbone/jx_vit_base_p16_224-80ecf9dd.pth
+  anchor_layer: 8
+  g_min: 1.0
+  embed_dim: 768
+  depth: 12
+  num_heads: 12
+  pred_dim: 384
+  pred_depth: 4
+  pred_heads: 6
+  part_dim: 256
+data:
+  dataset: mars
+  data_root: data/mars
+  p: 8
+  k: 4
+  t: 4
+  image_height: 256
+  image_width: 128
+  num_workers: 4
+  asymmetric_jitter: false
+  mask_probs: [0.4, 0.3, 0.3]
+loss:
+  lambda_wm_target: 0.25
+  wm_warmup_epochs: 5
+  voe_gamma_warmup_epochs: 5
+  lambda_anc: 0.1
+  label_smoothing: 0.1
+  triplet_margin: 0.3
+optim:
+  epochs: 100
+  warmup_epochs: 5
+  backbone_lr: 0.0001
+  head_lr: 0.00025
+  weight_decay: 0.0005
+  min_lr_ratio: 0.01
+  grad_clip: 1.0
+  amp: auto
+  checkpoint_interval: 5
+  eval_interval: 5
+eval:
+  benchmarks: [mars]
+  t_eval: 8
+  t_chunk: 8
+  eval_mode: chunked
+  batch_size: 32
